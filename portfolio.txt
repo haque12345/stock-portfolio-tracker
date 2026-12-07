@@ -1,0 +1,55 @@
+def stock_tracker():
+    # Hardcoded stock prices
+    stock_prices = {
+        "AAPL": 180,
+        "TSLA": 250,
+        "GOOGL": 140,
+        "AMZN": 175,
+        "MSFT": 400
+    }
+
+    portfolio = {}
+
+    print("--- Stock Portfolio Tracker ---")
+    print("Available stocks:", ", ".join(stock_prices.keys()))
+
+    while True:
+        stock = input(
+            "\nEnter stock symbol (or type 'done'): "
+        ).upper()
+
+        if stock == "DONE":
+            break
+
+        if stock not in stock_prices:
+            print("Stock symbol not found.")
+            continue
+
+        try:
+            quantity = int(input(f"Enter quantity for {stock}: "))
+
+            if quantity <= 0:
+                print("Quantity must be positive.")
+                continue
+
+            portfolio[stock] = portfolio.get(stock, 0) + quantity
+
+        except ValueError:
+            print("Please enter a valid integer.")
+
+    print("\n--- Portfolio Summary ---")
+
+    total_investment = 0
+
+    for stock, qty in portfolio.items():
+        price = stock_prices[stock]
+        value = price * qty
+        total_investment += value
+
+        print(f"{stock}: {qty} shares @ ${price} = ${value}")
+
+    print(f"\nTotal Investment Value: ${total_investment}")
+
+
+if __name__ == "__main__":
+    stock_tracker()
